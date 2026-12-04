@@ -48,7 +48,7 @@ Download and print the files from the [OpenFlight Enclosure repository](https://
 | **Raspberry Pi Active Cooler** | Clip-on heatsink + fan for the Pi 5 (SC1148). Recommended: the kiosk runs the UI, radar capture, and FFT processing continuously, and a passively cooled Pi 5 throttles under sustained load | [Mouser](https://www.mouser.com/ProductDetail/Raspberry-Pi/SC1148?qs=HoCaDK9Nz5fqo0izK2taew%3D%3D) | $8 |
 | **MicroSD Card** | Stores the operating system and OpenFlight software | [Amazon](https://a.co/d/09wPLlDT) | $35 |
 | **3D-Printed Enclosure** | Houses and protects the electronics | [OpenFlight Enclosure](https://github.com/open-flight/openflight-enclosure) | $60 |
-| **OPS243-A-CW-RP Doppler Radar** [^1] | Measures golf ball speed using Doppler radar | [OmniPreSense](https://omnipresense.com/product/ops243-doppler-radar-sensor/) | $249 |
+| **OPS243-A-CW-RP Doppler Radar** [^1] | Measures golf ball speed using Doppler radar. **Do not buy the WiFi version** (OPS243-A-CW-WB) — its WiFi module blocks the GPIO UART connection to the Pi | [OmniPreSense](https://omnipresense.com/product/ops243-doppler-radar-sensor/) | $249 |
 | TI IWR6843LEVM Radar Module [^2] | **Optional**: Provides additional radar tracking capabilities | [Texas Instruments](https://www.ti.com/tool/IWR6843LEVM) | $150 |
 | InnoMaker OV9281 Global-Shutter Camera | **Optional**: Captures high-speed images for computer vision | [Amazon](https://www.amazon.com/dp/B09WTP5GZH) | $30 |
 | **Choose only one screen** | | | |
