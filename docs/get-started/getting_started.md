@@ -1,0 +1,49 @@
+# Getting Started
+
+OpenFlight is a DIY golf launch monitor: an OPS243-A Doppler radar for ball and
+club speed, a TI IWR6843 for launch angle and club path, and a Raspberry Pi that
+ties everything together and streams shots to your simulator. Every part is
+off the shelf and everything is open source.
+
+A minimal build — Pi, enclosure, OPS243-A, and screen —
+runs **about $520**, rising to **roughly $680** with the IWR6843 angle radar
+for launch angle and club path. See the [parts list](parts.md) for the full
+bill of materials with vendor links.
+
+## Prerequisites
+
+You'll need a 3D printer (or a print service) for the enclosure, a soldering
+iron for a handful of joints, and the [tools and extras](parts.md#tools-and-extras)
+listed with the parts.
+
+## Build order
+
+The hardware has real prerequisites — doing these out of order means redoing
+work. Until the rebuilt guides exist, each step links to the archived guide.
+
+1. **Order parts** — the [parts list](parts.md) with purchase links.
+2. **Set up the Raspberry Pi** — install, configure, and auto-start, through
+   the one-time rolling-buffer flash-persist step. Confirm you can capture
+   with the OPS243 alone before adding anything else
+   ([Pi setup guide](raspberry_pi.md)).
+3. **Connect the OPS243-A to the Pi** on the GPIO UART — required before the
+   IWR6843, which needs the USB bus
+   ([OPS243 UART guide](../legacy/build/ops243-uart.md)).
+4. **Add the IWR6843 angle radar** — wire, flash the firmware, mount, aim,
+   and measure the geometry
+   ([IWR6843 operator guide](../legacy/iwr6843/index.md)).
+
+## After it's running
+
+- **[Simulator connectors](../legacy/using/simulator/index.md)** — stream
+  shots to GSPro, OpenGolfSim, PAR-TEE, and others.
+- **[Battery power](../legacy/using/battery.md)** — run on the Geekworm
+  UPS HATs.
+- **[Cloud sync](../legacy/using/cloud-sync.md)** — push filtered sessions
+  to FlightWeb.
+
+!!! note "This site is being rebuilt"
+
+    The links above point at the archived documentation while the new
+    guides are written. Each new guide will replace its legacy link as it
+    lands.

@@ -18,6 +18,12 @@ edit_uri = "edit/main/docs/"
 nav = [
   { "Home" = "index.md" },
 
+  { "Get started" = [
+    "get-started/getting_started.md",
+    "get-started/parts.md",
+    "get-started/raspberry_pi.md",
+  ] },
+
   # The pre-restart documentation, archived intact under one top-level
   # section as of 2026-12-04. The K-LD7 pages that lived in docs/legacy
   # before the restart are now nested one deeper, in legacy/kld7/.
