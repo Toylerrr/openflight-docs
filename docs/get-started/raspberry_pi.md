@@ -1,6 +1,6 @@
-# Raspberry Pi Setup Guide
+# Raspberry Pi Initial Setup Guide
 
-Complete guide for setting up OpenFlight on a Raspberry Pi 5 with the 7" touchscreen display.
+Complete guide for the initial setup of OpenFlight on a Raspberry Pi 5 with the 7" touchscreen display. The day-to-day rundown — running the kiosk, streaming to a simulator — is covered separately.
 
 ## Prerequisites
 
@@ -77,7 +77,7 @@ sudo apt-get install -y nodejs
 node -v   # should report v22.12.0 or later
 ```
 
-If `./scripts/setup/setup.sh` updates `~/.bashrc`, you may need to run `source ~/.bashrc` (or open a new terminal) so your current shell picks up the new environment variables immediately without needing to reboot or re-login.
+If `./scripts/setup/setup.sh --deps-only` updates `~/.bashrc`, you may need to run `source ~/.bashrc` (or open a new terminal) so your current shell picks up the new environment variables immediately without needing to reboot or re-login.
 
 ### 2. Run the setup script
 
@@ -87,105 +87,11 @@ Plug in the OPS243-A (and the K-LD7 adapters if you have them), then:
 cd ~
 git clone https://github.com/open-flight/openflight.git
 cd openflight
-./scripts/setup/setup.sh
+./scripts/setup/setup.sh --deps-only    # Dependencies only
 ```
 
-The script installs everything, then walks you through the one-time hardware
-configuration with prompts:
-
-1. **Dependencies** — Python venv, packages, UI build, test run
-2. **OPS243-A radar** — saves rolling buffer mode to the radar's flash
-   (you'll be asked to unplug/replug the radar once)
-3. **K-LD7 radars** (deprecated; if you have them) — identifies each radar by
-   plugging them in one at a time, so OpenFlight always knows which is which
-4. **Geekworm UPS** (optional) — enables native X1202/X1206 battery and
-   external-power telemetry, Pi power settings, and desktop battery support
-5. **RTC battery charging** (optional, rechargeable battery only) — keeps the
-   clock running while unplugged; see [RTC Backup Battery](../troubleshooting/index.md#rtc-backup-battery)
-6. **Auto-start on boot** — optional systemd service
-7. **Desktop shortcut** — optional
-8. **FlightWeb cloud sync** — optional uploader and device linking
-
-Every step can be skipped and the script is **safe to re-run** any time —
-it picks up where you left off.
-
-### 3. Start hitting balls
-
-```bash
-./scripts/start-kiosk.sh        # Default: rolling buffer capture
-./scripts/start-kiosk.sh --mock # Mock mode (no hardware)
-```
-
-Then open `http://localhost:8080` or use the touchscreen.
-
-For the current IWR6843 angle radar, use the measured startup command in the
-[IWR6843 Operator Guide](../legacy/iwr6843/verify.md#start-openflight). Existing K-LD7
-builds use `--kld7 --kld7-mount-tilt <measured-degrees>`; see
-[Legacy K-LD7 Setup](../legacy/kld7/index.md).
-
-### 4. (Optional) Stream to a golf simulator
-
-To send shots to GSPro, OpenGolfSim, or another supported sim, copy the
-example config and enable your simulator:
-
-```bash
-cp config/sim.example.json config/sim.json   # then edit host/port + "enabled": true
-```
-
-See **[Simulator Connectors](../legacy/using/simulator/index.md)** for the full guide.
-
----
-
-## What the Setup Script Configures
-
-Everything `scripts/setup/setup.sh` sets up — the manual equivalent for
-each part — is documented in the
-**[Troubleshooting guide](../troubleshooting/index.md)**, together with fixes for
-common problems after setup (radar detection, kiosk, services).
-
-## Running OpenFlight
-
-### Kiosk Mode (Fullscreen — Recommended)
-
-```bash
-./scripts/start-kiosk.sh        # Default: rolling buffer capture
-./scripts/start-kiosk.sh --mock # Mock mode (no hardware needed)
-```
-
-Use the [IWR6843 startup steps](../legacy/iwr6843/verify.md#start-openflight) or
-[Legacy K-LD7 Setup](../legacy/kld7/index.md) for angle-radar startup commands.
-
-### Manual Start
-
-```bash
-openflight-server                # With radar
-openflight-server --mock         # No hardware
-```
-
-Then open `http://localhost:8080`.
-
-### Running Over SSH
-
-```bash
-DISPLAY=:0 ./scripts/start-kiosk.sh
-```
-
-## Observability (Grafana Cloud)
-
-OpenFlight can ship session logs to Grafana Cloud for long-term analysis.
-
-```bash
-sudo ./scripts/setup/setup_alloy.sh
-sudo vim /etc/alloy/credentials.env
-```
-
-See [observability.md](../legacy/using/observability.md) for full setup and LogQL queries.
-
-## Useful Commands
-
-```bash
-./scripts/setup/setup.sh --deps-only                              # Dependencies only
-./scripts/start-kiosk.sh --port 3000                              # Custom web port
-uv run python scripts/hardware-test/test_rolling_buffer_persist.py --test
-uv run pytest tests/ -v
-```
+The `--deps-only` flag installs the Python environment and dependencies, builds
+the UI, and runs a test pass, then stops — it does not touch hardware
+configuration or any optional extras. What the full setup run configures, and
+the manual equivalent for each part, is documented in the
+[reference on the Troubleshooting page](../troubleshooting/index.md#what-the-setup-script-configures-reference).
