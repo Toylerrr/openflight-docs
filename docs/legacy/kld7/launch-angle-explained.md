@@ -26,7 +26,7 @@ Launch angle is the vertical angle the ball leaves the clubface. A 7-iron tour a
 
 OpenFlight measures it with a **K-LD7**: a 24 GHz **FSK Doppler radar** the size of a matchbox. It sits low, near the tee, **aimed up the flight line**. Every frame it gives us **two independent readings** of the ball — an **angle** and a **range** — and the launch-angle pipeline leans on both.
 
-![Radar setup geometry, drawn to scale](../assets/legacy/kld7-angle-01.svg)
+![Radar setup geometry, drawn to scale](../../assets/legacy/kld7-angle-01.svg)
 
 *The setup, to scale.* Radar 5 ft behind the ball, net 10 ft in front of it (15 ft from the radar). Over this short window the ball climbs in a near-straight line at its launch angle — the trajectory only curves into an arc much farther downrange. The slope of that climb is what we measure, from the **two frames** we typically get before the ball reaches the net (here at 25 ms and 54 ms — see limit ①). The dashed line is the radar's aim (boresight); the ball flies below it through this whole window. (A separate horizontal radar handles left/right aim; this document is only about the **vertical** launch-angle radar.)
 
@@ -42,7 +42,7 @@ Being an **FSK** radar, the K-LD7 also reports the ball's **distance** (slant ra
 - **It pins the moment of impact.** The ball's range grows steadily as it flies — extend that line back to the tee distance (~5 ft) and you've found **when impact happened**, the timing anchor everything else hangs off. (Range + elevation each frame also fix the ball's actual position, which is what Tier 1 fits a line through.)
 - **It comes in sub-frames.** Each ~29 ms frame is sliced into about a dozen **overlapping short windows**, each yielding its own range sample — finer timing than one reading per frame, which sharpens that impact anchor.
 
-![Range sub-frames over time](../assets/legacy/kld7-angle-02.svg)
+![Range sub-frames over time](../../assets/legacy/kld7-angle-02.svg)
 
 *One frame, many range samples.* The radar steps 13 **overlapping short windows** across each ~29 ms frame, and the frames run **back-to-back with no gap**; every window yields its own range dot (gold). That dense, climbing track is fit to a line and run back to the tee distance (~5 ft) to pin the moment of impact, and it stays below the 16.4 ft wrap indoors. Only the **range** sub-divides like this — the **angle** is read once per frame (the sub-frame fringe it carries is consumed by the two-ray fit in section 4 rather than kept as a track).
 
@@ -61,7 +61,7 @@ The radar free-runs at about **35 frames per second** — one frame every **~29 
 
 There's no "collect more data" lever: 35 Hz is the radar's ceiling, and the impact-to-frame timing is luck of the draw.
 
-![Two frame-timing scenarios: 2 frames vs 1 frame](../assets/legacy/kld7-angle-03.svg)
+![Two frame-timing scenarios: 2 frames vs 1 frame](../../assets/legacy/kld7-angle-03.svg)
 
 *It's the luck of the timing.* The 29 ms spacing is fixed by the radar, but where impact lands within that cycle is random shot-to-shot. Catch two frames in the clean window and Tier 1 is on the table; lose one to the moment of contact and you're left with a single-frame Tier 2 estimate. We can't request a frame at a chosen time.
 
@@ -69,7 +69,7 @@ There's no "collect more data" lever: 35 Hz is the radar's ceiling, and the impa
 
 The radar measures distance using a phase that resets every cycle. At the 5 m range setting, that cycle covers **16.4 ft**. A ball truly at 23 ft reports as 23 − 16.4 = **6.6 ft** — it "wraps," like a clock hand passing 12. For close nets this never matters; for **far nets or screens** it does, which is why OpenFlight can *un-wrap* these readings when you tell it the net distance.
 
-![Range wrapping past 16.4 feet](../assets/legacy/kld7-angle-04.svg)
+![Range wrapping past 16.4 feet](../../assets/legacy/kld7-angle-04.svg)
 
 *The 16.4-ft clock.* Anything past one full cycle folds back to the start. Knowing the physical net distance lets OpenFlight add the cycle back ("de-aliasing") instead of believing the folded value.
 
@@ -83,7 +83,7 @@ A radar aimed low at a ball over a floor never sees just the ball. It sees the b
 
 One signal travels straight to the ball and back: the **direct ray**. A second bounces off the floor on the way — the **ground-reflected ray**. To the radar, that reflected ray looks like it came from a **mirror-image ball below the floor**, exactly the way a tree is mirrored beneath the surface of a still lake. This is the classic **two-ray ground-reflection** situation.
 
-![Two-ray ground reflection geometry](../assets/legacy/kld7-angle-05.svg)
+![Two-ray ground reflection geometry](../../assets/legacy/kld7-angle-05.svg)
 
 *One ball, two echoes.* The radar can't natively tell the direct ray from the floor-bounce. It reports a **blend** of the two angles — and because the image sits *below* the floor, that blend is pulled **downward**. The result: launch angles that read too flat.
 
@@ -91,7 +91,7 @@ One signal travels straight to the ball and back: the **direct ray**. A second b
 
 When the two echoes blend, a ball that truly launched at **17°** can be measured at **9°**. We call this **suppression** — the floor image quietly suppresses the apparent launch angle. It's worst when the ball is still low (early in flight), because that's when the real ball and its image are closest together and hardest to separate.
 
-![Suppression: true vs measured angle](../assets/legacy/kld7-angle-06.svg)
+![Suppression: true vs measured angle](../../assets/legacy/kld7-angle-06.svg)
 
 *Suppression in one picture.* This is the systematic error the rest of the pipeline is built to detect and undo.
 
@@ -106,7 +106,7 @@ The fit also hands us a quality signal we lean on constantly:
 - **maxsep** — the angular **separation** between the ball and its image, at its largest across the shot's frames. Big separation = the two rays are cleanly distinct = we can trust the decomposition. Small separation = they're smeared together = don't trust it.
 - **maxel** — the highest **elevation** the ball was actually seen at. If even the ball's peak reading is low, the shot probably reads suppressed.
 
-![Decomposition into ball and image components](../assets/legacy/kld7-angle-07.svg)
+![Decomposition into ball and image components](../../assets/legacy/kld7-angle-07.svg)
 
 *The whole idea.* Split the blend into ball + image; keep the ball; measure how far apart they were (**maxsep**) as a confidence signal. Large maxsep is what makes a trustworthy measurement possible.
 
@@ -114,7 +114,7 @@ The fit also hands us a quality signal we lean on constantly:
 
 The two-ray method lives or dies on being able to **separate** the ball from its image. The surface under the ball decides whether that's possible.
 
-![Indoor specular vs outdoor diffuse reflection](../assets/legacy/kld7-angle-08.svg)
+![Indoor specular vs outdoor diffuse reflection](../../assets/legacy/kld7-angle-08.svg)
 
 *Surface decides everything.* A hard indoor floor reflects like a mirror — one clean image, wide separation, the two-ray fit succeeds. Grass scatters the reflection — the image smears out, separation collapses, and the fit can no longer be trusted.
 
@@ -137,7 +137,7 @@ A shot earns Tier 1 only if **all four** of these hold:
 
 The angle itself comes from the **position fit** (`la_position`): draw the straight line from the fixed tee through the clean (range, elevation) points the radar measured. The slope of that line **is** the launch direction. No clock, no trajectory model, no extrapolation — just geometry anchored at a point we know exactly. Tier 1 ships with **confidence 0.85**.
 
-![A clean Tier 1 shot, two frames](../assets/legacy/kld7-angle-09.svg)
+![A clean Tier 1 shot, two frames](../../assets/legacy/kld7-angle-09.svg)
 
 *What a Tier-1 shot looks like.* The realistic best case: **two** clean frames, the ball well above its floor image (wide maxsep), both anchored to the known tee. The line through tee + the two frames is the launch angle — confidence 0.85. (Two frames is as good as it gets — see limit ①.)
 
@@ -157,7 +157,7 @@ Even the ball's *peak* elevation is low (`maxel < 0.43 × tour`). That's the fin
 
 The boost is derived per club from its tour-average launch — no hand-tuning. For a 7-iron (tour 16.3°) the trigger is `maxel < 7°` and the boost is **+4.0°**. It's a blunt, fixed nudge: enough to undo the typical suppression, applied whenever the suppression fingerprint is present.
 
-![Tier 2 boost and the thin-shot ambiguity](../assets/legacy/kld7-angle-10.svg)
+![Tier 2 boost and the thin-shot ambiguity](../../assets/legacy/kld7-angle-10.svg)
 
 *Why the boost is a trade-off.* Suppression and a genuinely thin/skulled shot produce the *same* low reading. The boost fixes the common case (suppression) but will lift a real thin shot too — we can't yet tell them apart. We keep the boost because, on validated data, it lowers overall error (**1.56°** with it vs **1.87°** without).
 
@@ -167,7 +167,7 @@ A boosted Tier-2 number will read **too high on a genuinely thin or skulled shot
 
 Here's how a single shot travels from raw frames to the number on screen.
 
-![End to end decision flow](../assets/legacy/kld7-angle-11.svg)
+![End to end decision flow](../../assets/legacy/kld7-angle-11.svg)
 
 *Tier first, boost second.* A clean shot is a measurement (Tier 1). Everything else is a lower-confidence estimate (Tier 2), boosted only when it carries the suppression fingerprint. Every club is tour-derived, so two_ray runs on all of them.
 

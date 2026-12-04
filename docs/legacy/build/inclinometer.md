@@ -92,7 +92,7 @@ need a dedicated 3.3 V or ground pin as long as the shared connection is secure.
 enclosure is tilting back, which is the sign OpenFlight uses. Nothing needs to
 be flipped in software.
 
-![LIS3DH mounting: top view of the enclosure floor with downrange at the top. The LIS3DH sits in the left floor bay on M2.5 inserts, with its Y arrow and the I2, A1 to A3, SDO and CS pin row pointing at the ball. The IWR6843 on the new radar front overhangs the front pockets of the right bay and one pocket of the middle bay. A side view shows that lifting the front makes pitch go positive.](../assets/lis3dh-mounting.svg)
+![LIS3DH mounting: top view of the enclosure floor with downrange at the top. The LIS3DH sits in the left floor bay on M2.5 inserts, with its Y arrow and the I2, A1 to A3, SDO and CS pin row pointing at the ball. The IWR6843 on the new radar front overhangs the front pockets of the right bay and one pocket of the middle bay. A side view shows that lifting the front makes pitch go positive.](../../assets/lis3dh-mounting.svg)
 
 ### Where
 
@@ -125,7 +125,7 @@ are identical.
 
 X/roll is recorded but is not currently applied to the launch-angle correction.
 
-![The prototype LIS3DH screwed to the enclosure floor, with its cable in a STEMMA QT port.](../assets/lis3dh-mounted-photo.jpg)
+![The prototype LIS3DH screwed to the enclosure floor, with its cable in a STEMMA QT port.](../../assets/lis3dh-mounted-photo.jpg)
 
 ### Check it
 

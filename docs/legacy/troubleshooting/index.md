@@ -85,7 +85,7 @@ means different things depending on which subsystem produced it.
 
 | What you see | Go to |
 | --- | --- |
-| Any K-LD7 issue | [Legacy K-LD7 troubleshooting](../legacy/troubleshooting.md) |
+| Any K-LD7 issue | [Legacy K-LD7 troubleshooting](../kld7/troubleshooting.md) |
 | K-LD7 not connecting | [Pi setup § K-LD7 not connecting](../setup/raspberry-pi.md#k-ld7-not-connecting) |
 
 ## Still stuck

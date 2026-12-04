@@ -63,4 +63,4 @@ another simulator.
 
     The K-LD7 angle radars are deprecated and superseded by the IWR6843. Their
     software support is retained for existing builds only. See
-    [Legacy (K-LD7)](../legacy/index.md).
+    [Legacy (K-LD7)](../kld7/index.md).

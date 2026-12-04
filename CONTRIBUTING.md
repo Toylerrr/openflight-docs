@@ -79,7 +79,7 @@ make format
 
 ### TypeScript/React
 
-Use the checked-in [UI color palette](docs/development/color-palette.md) when adding or
+Use the checked-in [UI color palette](legacy/development/color-palette.md) when adding or
 changing visual states.
 
 ```bash
@@ -172,8 +172,8 @@ will fail if:
 
 6. **Update documentation** if needed
    - Update README.md for user-facing changes
-   - Update relevant docs in `docs/`
-   - Add entry to `docs/changelog.md` under `[Unreleased]`
+   - Update relevant docs in `docs/` (archived docs live in `legacy/`)
+   - Add entry to `legacy/changelog.md` under `[Unreleased]`
 
 7. **Submit a pull request** and fill out the PR template — including the automated
    tests, manual testing, and "why it was required" sections
@@ -229,7 +229,8 @@ openflight/
 │   ├── setup/            # Pi setup, systemd, deployment
 │   └── vision/           # Camera, YOLO, ML training
 ├── models/               # ML models
-└── docs/                 # Documentation
+├── legacy/                 # Archived pre-restart documentation
+└── docs/                   # Documentation (being rebuilt)
 ```
 
 ## Testing Without Hardware

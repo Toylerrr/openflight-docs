@@ -159,7 +159,7 @@ Optional rolling-buffer capture and replay. See [camera setup](../camera/README.
 
 ## K-LD7 (deprecated)
 
-Retained for existing builds only. See [Legacy (K-LD7)](../legacy/index.md).
+Retained for existing builds only. See [Legacy (K-LD7)](../kld7/index.md).
 
 | Flag | Type / default | Description |
 | --- | --- | --- |

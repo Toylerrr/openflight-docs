@@ -6,11 +6,13 @@ on:
     branches: [main, master]
     paths:
       - "docs/**"
+      - "legacy/**"
       - "zensical.toml"
       - ".github/workflows/docs.yml"
   pull_request:
     paths:
       - "docs/**"
+      - "legacy/**"
       - "zensical.toml"
       - ".github/workflows/docs.yml"
 

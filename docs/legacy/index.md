@@ -1,82 +1,95 @@
-# K-LD7 Launch Angle & Direction
+---
+icon: lucide/radar
+---
 
-!!! warning "DEPRECATED HARDWARE"
+# OpenFlight
 
-    The K-LD7 angle radars are deprecated. The supported angle radar is the
-    **TI IWR6843** — see the [IWR6843 operator guide](../iwr6843/index.md).
-    Do not buy K-LD7s for a new build; this page is kept for existing builds
-    and for reading historical session logs. For why the upgrade is worth it,
-    see the [IWR6843 vs K-LD7 comparison](../iwr6843_vs_kld7_comparison.md).
+**A golf launch monitor you build yourself.** An OPS243-A Doppler radar measures
+ball and club speed; a TI IWR6843 mmWave radar measures launch angle and club
+path; a Raspberry Pi ties them together and streams shots to your simulator.
 
-The K-LD7 radars measure the ball's **launch angle** (vertical) and
-**launch direction** (horizontal aim) to complement the OPS243's ball
-speed. Two modules are used: one mounted to look in the vertical plane,
-one in the horizontal plane. They are enabled together with a single
-flag.
+Everything here is open source, and every part is off the shelf.
 
-- **Launch angle (vertical)** — extracted with the **two-ray**
-  estimator, which models the indoor ground-bounce multipath directly.
-  Indoor accuracy is ~2–3° on irons and wedges.
-- **Launch direction (horizontal)** — uses the legacy estimator (see
-  [Horizontal / aim](#horizontal-aim) below).
-- Both axes are filtered by the OPS243 ball speed and correlated to the
-  shot via the OPS impact timestamp.
+---
 
-For how the estimator works internally, see
-[Launch angle explained](launch-angle-explained.md) and
-[kld7-ball-detection-theory.md](ball-detection-theory.md).
+## What it measures
 
-## Enabling it
+| Metric | Source | Notes |
+| --- | --- | --- |
+| Ball speed | OPS243-A | Rolling-buffer I/Q, FFT mode extraction |
+| Club speed | OPS243-A | Pre-impact window of the same capture |
+| Launch angle | IWR6843 | LCMF-v1 over the raw radar cube |
+| Launch direction | IWR6843 | Horizontal plane |
+| Club path | IWR6843 | Pre-impact frames |
+| Spin rate | OPS243-A | **Experimental** — not used for carry by default |
+| Carry | Computed | RK4 trajectory with drag and Magnus |
 
-```bash
-scripts/start-kiosk.sh --kld7 --kld7-mount-tilt <degrees>
-```
+## Start here
 
-`--kld7` turns on both radars (vertical + horizontal auto-detected) and,
-with them, the two-ray launch-angle estimator and the ball-speed cosine
-correction. The only value you must supply is the **mount tilt** — the
-rest have sensible defaults you can override.
+<div class="grid cards" markdown>
 
-## Measuring the rig
+- :material-cart-outline: **[Parts list](get-started/parts.md)**
 
-The estimator is geometry-sensitive: a wrong physical parameter shows up
-directly as a launch-angle error. Measure these once whenever the rig
-moves and pass them on the command line.
+    What to buy, with purchase links and a cost summary.
 
-| Parameter | Flag | Default | How to measure | Sensitivity |
-|---|---|---|---|---|
-| **Mount tilt** | `--kld7-mount-tilt` | **required** | Phone inclinometer app against the radar face | Offsets launch angle ~1:1 — the most important number, which is why there is no default |
-| Radar height | `--kld7-radar-height-inches` | 4.0 | Center of the radar above **the surface the ball sits on** (the mat top, *not* the floor) | ~0.7–0.8° per inch |
-| Radar-to-ball distance | `--kld7-ball-distance` | 5.0 ft | Tape from the radar face to the tee | ~1–1.5° per half-foot (partly self-corrected by the range clock) |
-| Boresight offset | `--kld7-angle-offset` | 1.5 | Not user-measurable — requires a corner reflector against a truth source. Leave at the default unless you have calibrated your own mount. | Constant bias on launch angle |
+- :material-cog-outline: **[Raspberry Pi setup](setup/raspberry-pi.md)**
 
-> **Why mount tilt is required but boresight offset is not:** tilt varies
-> with every setup and is easy to measure with a phone, so a stale default
-> would silently corrupt results. Boresight offset needs lab calibration
-> (corner reflector + a truth launch monitor); `1.5°` is our
-> corner-reflector-derived value and the right default for the standard
-> mount.
+    Install, configure, and auto-start the software.
 
-## Other flags
+- :material-flash-outline: **[Sound trigger wiring](build/sound-trigger.md)**
 
-| Flag | Purpose |
-|---|---|
-| `--kld7-port` / `--kld7-horizontal-port` | Override serial port autodetection |
-| `--kld7-horizontal-offset` | Boresight offset for the horizontal radar |
-| `--kld7-vertical-raw` | Emit the raw vertical estimator output with **all display gating bypassed** (plausibility, lane, and confidence guards). For debugging/validation only. |
-| `--calculated-spin` | Off by default. Replaces radar spin with the kinematic estimate (`170·v·sin(LA)^1.2`). Opt-in; see the spin notes. |
+    Wire the SEN-14262 to the OPS243-A. Do this first.
 
-## Horizontal / aim
+- :material-angle-acute: **[IWR6843 operator guide](iwr6843/index.md)**
 
-`--kld7` also enables the **horizontal** radar for launch direction, but
-that axis still uses the **legacy** estimator — the two-ray upgrade
-applies to the vertical (launch-angle) axis only. The horizontal radar
-runs with its defaults; `--kld7-horizontal-offset` sets its boresight and
-`--kld7-horizontal-port` overrides the serial port. Launch direction is
-therefore lower-fidelity than launch angle and is not gated or corrected
-by the two-ray pipeline.
+    Wire, flash, mount, aim, and calibrate the angle radar.
 
-## Troubleshooting
+</div>
 
-See [kld7-troubleshooting.md](troubleshooting.md) for detection and
-serial issues.
+## Build order
+
+The hardware has real prerequisites — doing these out of order means redoing
+work.
+
+1. **[Parts list](get-started/parts.md)** — order everything before starting.
+2. **[Sound trigger wiring](build/sound-trigger.md)** — solder R17, then wire
+   `GATE` → `HOST_INT`. The rolling-buffer capture depends on this.
+3. **[Raspberry Pi setup](setup/raspberry-pi.md)** — through the one-time
+   rolling-buffer flash-persist step. Confirm you can capture with the OPS243
+   alone before adding anything else.
+4. **[Connect the OPS243 to the Pi](build/ops243-uart.md)** (GPIO UART) —
+   required before the IWR6843, which needs the USB bus.
+5. **[IWR6843 operator guide](iwr6843/index.md)** — wire, flash, mount, aim,
+   and measure the geometry.
+6. Optional: **[inclinometer](build/inclinometer.md)**,
+   **[battery](using/battery.md)**, **[simulator connectors](using/simulator/index.md)**,
+   **[cloud sync](using/cloud-sync.md)**.
+
+## Once it's running
+
+- **[Simulator connectors](using/simulator/index.md)** — stream shots to
+  [GSPro](using/simulator/gspro.md), [OpenGolfSim](using/simulator/opengolfsim.md),
+  [PAR-TEE](using/simulator/partee.md), and others.
+- **[Swing speed training](using/swing-speed.md)** — club-only mode for air
+  swings and speed sticks. No ball strike, no sound trigger.
+- **[Cloud sync](using/cloud-sync.md)** — push filtered sessions to FlightWeb.
+- **[Observability](using/observability.md)** — ship session logs to Grafana Cloud.
+
+## Understanding the numbers
+
+- **[Rolling buffer and spin detection](how-it-works/rolling-buffer.md)** —
+  how a capture becomes a ball speed, and why spin is still experimental.
+- **[Dechirped-sideband spin replay](development/spin-replay.md)** — the next-gen
+  spin estimator test bench.
+
+!!! warning "The K-LD7 angle radars are deprecated"
+
+    The supported angle radar is the **TI IWR6843**. Don't buy K-LD7s for a new
+    build — their software support is retained for existing builds only. See
+    [Legacy (K-LD7)](kld7/index.md).
+
+!!! info "The IWR6843 needs custom firmware"
+
+    The stock TI demo doesn't expose the raw radar cube OpenFlight needs. A
+    validated prebuilt image ships in `firmware/releases/`, so flashing it does
+    not require the TI toolchain.

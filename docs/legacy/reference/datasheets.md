@@ -26,7 +26,7 @@ and which sports note to read, see
 
 ## K-LD7 (deprecated)
 
-Retained for existing builds. See [Legacy (K-LD7)](../legacy/index.md).
+Retained for existing builds. See [Legacy (K-LD7)](../kld7/index.md).
 
 | Document | Contents |
 | --- | --- |

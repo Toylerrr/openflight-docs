@@ -51,7 +51,7 @@ sudo systemctl restart openflight
 ```
 
 Use the [IWR6843 Operator Guide](../iwr6843/verify.md#start-openflight) or
-[Legacy K-LD7 Setup](../legacy/index.md) for angle-radar startup commands.
+[Legacy K-LD7 Setup](../kld7/index.md) for angle-radar startup commands.
 
 ## Manual start
 

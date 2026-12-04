@@ -52,37 +52,37 @@ Doppler radar, with an optional TI IWR6843 angle radar.
 | **With the angle radar** | | **~$717** |
 
 Optional on top: battery power from a Geekworm UPS HAT (**+$90**, and it
-replaces the 27 W supply — see [Powering OpenFlight](docs/get-started/power.md)),
+replaces the 27 W supply — see [Powering OpenFlight](legacy/get-started/power.md)),
 a tilt sensor ($15), a global-shutter camera ($30), and an RTC battery ($5).
 Everything together is
 roughly **$857**. Full staged breakdown in the
-[parts list](docs/get-started/parts.md#cost-summary).
+[parts list](legacy/get-started/parts.md#cost-summary).
 
 Without an angle radar you still get ball speed, club speed, smash factor,
 experimental spin, and estimated carry. The angle radar adds measured launch
 angle and experimental club path.
 
-> **⚠️ The K-LD7 angle radars are deprecated.** The supported angle radar is now the **TI IWR6843**. Don't buy K-LD7s for a new build; their software support remains for existing builds only. See the [full parts list](docs/get-started/parts.md) for details and links.
+> **⚠️ The K-LD7 angle radars are deprecated.** The supported angle radar is now the **TI IWR6843**. Don't buy K-LD7s for a new build; their software support remains for existing builds only. See the [full parts list](legacy/get-started/parts.md) for details and links.
 
-> **The IWR6843 needs custom firmware** — the stock TI demo doesn't expose the raw radar cube OpenFlight needs. A validated prebuilt image ships in `firmware/releases/`, so flashing it doesn't require the TI toolchain. See the [IWR6843 Operator Guide](docs/iwr6843/index.md).
+> **The IWR6843 needs custom firmware** — the stock TI demo doesn't expose the raw radar cube OpenFlight needs. A validated prebuilt image ships in `firmware/releases/`, so flashing it doesn't require the TI toolchain. See the [IWR6843 Operator Guide](legacy/iwr6843/index.md).
 
 ## Getting Started
 
 ### 1. Get the parts
 
-See the **[Parts List](docs/get-started/parts.md)** for everything you need with purchase links.
+See the **[Parts List](legacy/get-started/parts.md)** for everything you need with purchase links.
 
 ### 2. Wire it up
 
-Follow the **[Sound Trigger Wiring Guide](docs/build/sound-trigger.md)** to connect the SEN-14262 to the OPS243-A. The (deprecated) K-LD7 modules connect via USB — no wiring needed. The OPS243 also has an opt-in internal speed-trigger path, which requires OPS243-A firmware v1.3.2 or newer in the 1.3 release train; see the **[Internal Hardware Trigger Guide](docs/hardware-trigger.md)**.
+Follow the **[Sound Trigger Wiring Guide](legacy/build/sound-trigger.md)** to connect the SEN-14262 to the OPS243-A. The (deprecated) K-LD7 modules connect via USB — no wiring needed. The OPS243 also has an opt-in internal speed-trigger path, which requires OPS243-A firmware v1.3.2 or newer in the 1.3 release train; see the **[Internal Hardware Trigger Guide](legacy/hardware-trigger.md)**.
 
 **Adding the IWR6843 angle radar?** The Pi cannot power both radars over USB, so
 the OPS243 moves to the Pi's GPIO UART header while the TI board takes the USB
 port. Do it in this order, validating each step before the next — doing both at
 once makes any failure ambiguous:
 
-1. **[Connect the OPS243 to the Pi](docs/build/ops243-uart.md)** — wire it to the Pi's GPIO UART (switch it over if it is still on USB) and confirm the OPS still triggers on its own.
-2. **[IWR6843 Operator Guide](docs/iwr6843/index.md)** — wire, flash the firmware, mount, aim, and measure geometry.
+1. **[Connect the OPS243 to the Pi](legacy/build/ops243-uart.md)** — wire it to the Pi's GPIO UART (switch it over if it is still on USB) and confirm the OPS still triggers on its own.
+2. **[IWR6843 Operator Guide](legacy/iwr6843/index.md)** — wire, flash the firmware, mount, aim, and measure geometry.
 
 If your OPS243-A has **WiFi**, you cannot use the GPIO UART — its WiFi module
 already drives the radar's UART receive line. Use a separately powered USB hub
@@ -101,7 +101,7 @@ cd openflight
 The script installs everything and walks you through the one-time hardware
 configuration (radar flash setup, legacy K-LD7 device naming, auto-start, and
 optional cloud sync) with prompts. It's safe to re-run any time.
-See the **[Raspberry Pi Setup Guide](docs/setup/raspberry-pi.md)** for details and troubleshooting. Touchscreen installations can use the **[Startup Splash Screen](docs/setup/splash-screen.md)** guide to install a terminal-free desktop launcher with immediate startup progress.
+See the **[Raspberry Pi Setup Guide](legacy/setup/raspberry-pi.md)** for details and troubleshooting. Touchscreen installations can use the **[Startup Splash Screen](legacy/setup/splash-screen.md)** guide to install a terminal-free desktop launcher with immediate startup progress.
 
 ### 4. Hit balls
 
@@ -111,7 +111,7 @@ scripts/start-kiosk.sh
 
 # With the IWR6843 angle radar (OPS243 on the Pi GPIO UART).
 # Geometry values are examples — measure your own unit; the defaults come from
-# the old enclosure. See docs/iwr6843/mounting.md#measure-the-geometry.
+# the old enclosure. See legacy/iwr6843/mounting.md#measure-the-geometry.
 scripts/start-kiosk.sh --iwr6843 \
   --ops-port /dev/ttyAMA0 \
   --iwr6843-tee-m 1.372 --iwr6843-net-m 4.064 \
@@ -132,7 +132,7 @@ scripts/start-kiosk.sh --battery geekworm
 ```
 
 The IWR6843 example values are not universal. Measure the geometry from the
-antenna center and follow the [operator guide](docs/iwr6843/mounting.md#measure-the-geometry);
+antenna center and follow the [operator guide](legacy/iwr6843/mounting.md#measure-the-geometry);
 wrong values bias the result instead of producing an obvious startup error.
 
 Then open http://localhost:8080 or use the touchscreen. Footer tabs switch
@@ -159,7 +159,7 @@ openflight-cloud status     # linked? queued? parked?
 ```
 
 Once linked, sessions sync automatically (on session end and via a ~10-minute
-timer that heals wifi outages). See the **[Cloud Sync Guide](docs/using/cloud-sync.md)**
+timer that heals wifi outages). See the **[Cloud Sync Guide](legacy/using/cloud-sync.md)**
 for details.
 
 ### TV Display Mode
@@ -187,7 +187,7 @@ For air swings and speed-stick training, OpenFlight can use the OPS243-A fast
 speed stream directly instead of waiting for impact audio. Start it with
 `scripts/start-kiosk.sh --swing-speed`; the server emits `swing_speed` events
 with peak club speed, rep duration, reading count, and session stats. See the
-**[Swing Speed Training Guide](docs/using/swing-speed.md)** for setup and
+**[Swing Speed Training Guide](legacy/using/swing-speed.md)** for setup and
 tuning options.
 
 ## How It Works
@@ -224,7 +224,7 @@ Place the OPS243-A **3-5 feet behind the tee**, pointing down the target line:
 ```
 
 The IWR6843 has stricter mounting and measurement requirements; use the
-[operator guide](docs/iwr6843/mounting.md#mount-and-aim-the-radar) rather than assuming it
+[operator guide](legacy/iwr6843/mounting.md#mount-and-aim-the-radar) rather than assuming it
 shares the OPS243 position.
 
 ## Configuration
@@ -265,7 +265,7 @@ monitor.disconnect()
 ## Limitations
 
 - **Cosine error**: If ball doesn't travel directly toward/away from radar, measured speed will be slightly lower than actual
-- **Spin detection**: The live multitaper value is experimental and is not used for carry by default. Short indoor flight windows and multipath make individual readings unreliable; see [Rolling Buffer and Spin Detection](docs/how-it-works/rolling-buffer.md).
+- **Spin detection**: The live multitaper value is experimental and is not used for carry by default. Short indoor flight windows and multipath make individual readings unreliable; see [Rolling Buffer and Spin Detection](legacy/how-it-works/rolling-buffer.md).
 - **K-LD7 speed aliasing** (deprecated hardware): The K-LD7 max speed is 62 mph, so it's used only for angle/distance, not speed
 
 ## Hardware Diagnostic
@@ -278,7 +278,7 @@ uv run python scripts/hardware-test/diagnose.py
 
 The diagnostic checks the OPS243 transport, rolling-buffer persistence,
 software and hardware triggers, and any connected K-LD7 radars. IWR6843 builds
-use the [operator guide's first-capture checks](docs/iwr6843/verify.md#verify-the-first-capture).
+use the [operator guide's first-capture checks](legacy/iwr6843/verify.md#verify-the-first-capture).
 
 Missing optional hardware (like the horizontal K-LD7) is reported as a skip rather than a failure. Pass `--require-all` to fail on skips, or `--no-interactive` to skip the sound-trigger prompt in unattended runs.
 
@@ -298,7 +298,8 @@ openflight/
 │   └── cloud/                 # FlightWeb uploader
 ├── ui/                        # React frontend
 ├── scripts/                   # Utility & setup scripts
-├── docs/                      # Documentation
+├── legacy/                    # Archived pre-restart documentation
+├── docs/                      # Documentation (being rebuilt)
 └── pyproject.toml
 ```
 
@@ -310,7 +311,7 @@ questions, share results, and follow development.
 ## Contributing
 
 Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines, and
-**[Help Needed](docs/development/help-needed.md)** for the testing and
+**[Help Needed](legacy/development/help-needed.md)** for the testing and
 development work that would help most right now.
 
 Areas of interest:
@@ -327,33 +328,33 @@ uv run pytest tests/ -v
 
 ## Documentation
 
-📖 **Full documentation site: <https://openflight.dev/docs/>**
+📖 **Full documentation site: <https://openflight.dev/legacy/>**
 
 Build it locally with `make docs` (serves at `localhost:8000`).
 
-- **[Parts List](docs/get-started/parts.md)** — What to buy
-- **[Powering OpenFlight](docs/get-started/power.md)** — Pick a power route, and wire the DC input without reversing the rail
-- **[Sound Trigger Wiring](docs/build/sound-trigger.md)** — How to wire the sound trigger
-- **[Raspberry Pi Setup](docs/setup/raspberry-pi.md)** — Full setup guide
-- **[Electron Kiosk Shell](docs/electron-kiosk-shell.md)** — Why the kiosk runs in Electron and how self-updating could work later
-- **[Battery Monitoring](docs/using/battery.md)** — Provider architecture, UI states, and shared Pi support
-- **[Geekworm X1202/X1206 Operator Guide](docs/build/battery.md)** — Batteries, Pi setup, native telemetry, and warnings
-- **[IWR6843 Operator Guide](docs/iwr6843/index.md)** — Wire, flash, mount, aim, and calibrate the angle radar
-- **[LIS3DH Inclinometer Setup](docs/build/inclinometer.md)**: Add enclosure-level compensation to IWR6843 tilt
-- **[Connecting the OPS243 to the Pi](docs/build/ops243-uart.md)** — GPIO UART; required before adding the IWR6843
-- **[IWR6843 Firmware Developer Guide](docs/development/firmware.md)** — Build the firmware from source (not needed to flash the prebuilt image)
+- **[Parts List](legacy/get-started/parts.md)** — What to buy
+- **[Powering OpenFlight](legacy/get-started/power.md)** — Pick a power route, and wire the DC input without reversing the rail
+- **[Sound Trigger Wiring](legacy/build/sound-trigger.md)** — How to wire the sound trigger
+- **[Raspberry Pi Setup](legacy/setup/raspberry-pi.md)** — Full setup guide
+- **[Electron Kiosk Shell](legacy/electron-kiosk-shell.md)** — Why the kiosk runs in Electron and how self-updating could work later
+- **[Battery Monitoring](legacy/using/battery.md)** — Provider architecture, UI states, and shared Pi support
+- **[Geekworm X1202/X1206 Operator Guide](legacy/build/battery.md)** — Batteries, Pi setup, native telemetry, and warnings
+- **[IWR6843 Operator Guide](legacy/iwr6843/index.md)** — Wire, flash, mount, aim, and calibrate the angle radar
+- **[LIS3DH Inclinometer Setup](legacy/build/inclinometer.md)**: Add enclosure-level compensation to IWR6843 tilt
+- **[Connecting the OPS243 to the Pi](legacy/build/ops243-uart.md)** — GPIO UART; required before adding the IWR6843
+- **[IWR6843 Firmware Developer Guide](legacy/development/firmware.md)** — Build the firmware from source (not needed to flash the prebuilt image)
 - **[Enclosure & Case](https://github.com/open-flight/openflight-enclosure)** — The printed case, in its own repository
-- **[Hardware Diagnostic](docs/setup/raspberry-pi.md)** — Pi setup, auto-start, and troubleshooting
-- **[Simulator Connectors](docs/using/simulator/index.md)** — Stream shots to GSPro, OpenGolfSim, PAR-TEE, and others
-- **[Cloud Sync](docs/using/cloud-sync.md)** — Push filtered sessions to FlightWeb
-- **[Rolling Buffer & Spin Detection](docs/how-it-works/rolling-buffer.md)** — Production capture and experimental spin details
-- **[Dechirped-Sideband Spin Replay](docs/development/spin-replay.md)** — Next-gen spin estimator test bench
-- **[Camera and YOLO Experiments](docs/development/camera-yolo.md)** — Optional, non-production vision work
-- **[Legacy K-LD7 Setup](docs/legacy/index.md)** — Existing K-LD7 builds only
-- **[K-LD7 Ball Detection Theory](docs/legacy/ball-detection-theory.md)** — How angle detection works (deprecated hardware)
-- **[Observability & Log Shipping](docs/using/observability.md)** — Ship logs to Grafana Cloud
+- **[Hardware Diagnostic](legacy/setup/raspberry-pi.md)** — Pi setup, auto-start, and troubleshooting
+- **[Simulator Connectors](legacy/using/simulator/index.md)** — Stream shots to GSPro, OpenGolfSim, PAR-TEE, and others
+- **[Cloud Sync](legacy/using/cloud-sync.md)** — Push filtered sessions to FlightWeb
+- **[Rolling Buffer & Spin Detection](legacy/how-it-works/rolling-buffer.md)** — Production capture and experimental spin details
+- **[Dechirped-Sideband Spin Replay](legacy/development/spin-replay.md)** — Next-gen spin estimator test bench
+- **[Camera and YOLO Experiments](legacy/development/camera-yolo.md)** — Optional, non-production vision work
+- **[Legacy K-LD7 Setup](legacy/legacy/index.md)** — Existing K-LD7 builds only
+- **[K-LD7 Ball Detection Theory](legacy/legacy/ball-detection-theory.md)** — How angle detection works (deprecated hardware)
+- **[Observability & Log Shipping](legacy/using/observability.md)** — Ship logs to Grafana Cloud
 - **[Contributing Guide](CONTRIBUTING.md)** — How to contribute
-- **[Changelog](docs/changelog.md)** — Version history
+- **[Changelog](legacy/changelog.md)** — Version history
 
 ## License
 

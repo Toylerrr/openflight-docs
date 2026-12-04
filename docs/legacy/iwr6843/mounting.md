@@ -40,7 +40,7 @@ a net indoors. On the `feat/iwr-self-trigger` branch, tell it which with
     all. Put your values in your start script, and check them again whenever
     the unit, the mat or the bay changes.
 
-![Side view: radar height from the floor to the IWR6843 antenna centre, ball height from the same floor to the ball centre, tee-m from the antenna centre to the ball centre, net-m from the antenna centre to the net, and tilt of the antenna face from vertical. Top view: the antenna centre 46.4 mm from the case's left side seen from the front, on the target line through the ball to the net.](../assets/iwr6843-setup-measurements.svg)
+![Side view: radar height from the floor to the IWR6843 antenna centre, ball height from the same floor to the ball centre, tee-m from the antenna centre to the ball centre, net-m from the antenna centre to the net, and tilt of the antenna face from vertical. Top view: the antenna centre 46.4 mm from the case's left side seen from the front, on the target line through the ball to the net.](../../assets/iwr6843-setup-measurements.svg)
 
 Every distance and height starts at the **antenna center** (the green
 crosshair), and both heights use the floor the ball sits on.
@@ -61,7 +61,7 @@ gap between the two groups (TI
 [SWRU585](https://www.ti.com/lit/pdf/SWRU585), Figures 4-1 and 4-2). It is not
 the middle of the board.
 
-![IWR6843LEVM antennas as mounted, TX above RX: the RX row centre (blue), the TX group centre (orange) and the antenna centre to measure to (green crosshair)](../assets/iwr6843levm-antenna-centre.png)
+![IWR6843LEVM antennas as mounted, TX above RX: the RX row centre (blue), the TX group centre (orange) and the antenna centre to measure to (green crosshair)](../../assets/iwr6843levm-antenna-centre.png)
 
 *TI SWRU585 Figure 4-1 (© 2021 Texas Instruments), turned to the mounted
 orientation. The green crosshair is the midpoint of the RX (blue) and TX

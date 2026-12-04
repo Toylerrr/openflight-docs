@@ -23,7 +23,7 @@ SEN-14262 GND  → Raspberry Pi GND
 OPS243-A GND   → Raspberry Pi GND (J3 Pin 10, shared rail)
 ```
 
-![Sound trigger wiring: the SEN-14262 sound detector runs on 3.3V from Raspberry Pi header pin 1 with ground on pin 6, its GATE output drives HOST_INT on OPS243 J3 pin 3, and OPS243 ground on J3 pin 10 returns to the Pi.](../assets/sound-trigger-wiring.svg)
+![Sound trigger wiring: the SEN-14262 sound detector runs on 3.3V from Raspberry Pi header pin 1 with ground on pin 6, its GATE output drives HOST_INT on OPS243 J3 pin 3, and OPS243 ground on J3 pin 10 returns to the Pi.](../../assets/sound-trigger-wiring.svg)
 
 *The OPS243 keeps its micro-USB connection for data and power here; only the
 trigger and ground are wired by hand. To take the radar off USB as well, see

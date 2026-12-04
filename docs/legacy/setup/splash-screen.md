@@ -11,7 +11,7 @@ scripts/start-kiosk.sh --startup-splash
 The splash is opt-in. Without the flag, `scripts/start-kiosk.sh` retains its
 existing startup behavior.
 
-![OpenFlight starting the server and TI radar](../assets/startup-splash-ti-loading.png)
+![OpenFlight starting the server and TI radar](../../assets/startup-splash-ti-loading.png)
 
 ## What It Shows
 
@@ -174,7 +174,7 @@ action, and retains the terminal-log location for diagnosis.
 
 | OPS unavailable | TI firmware wedged |
 |---|---|
-| ![OPS radar startup failure](../assets/startup-splash-ops-error.png) | ![TI radar reset guidance](../assets/startup-splash-ti-error.png) |
+| ![OPS radar startup failure](../../assets/startup-splash-ops-error.png) | ![TI radar reset guidance](../../assets/startup-splash-ti-error.png) |
 
 Select **Return to desktop** after a failure. This dismisses the error state and
 releases the launch lock before the next attempt.

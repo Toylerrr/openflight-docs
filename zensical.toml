@@ -18,140 +18,147 @@ edit_uri = "edit/main/docs/"
 nav = [
   { "Home" = "index.md" },
 
-  { "Get started" = [
-    "get-started/index.md",
-    "get-started/overview.md",
-    "get-started/parts.md",
-    "get-started/power.md",
-    "get-started/build-order.md",
-    "get-started/quick-start.md",
-  ] },
-
-  { "Build" = [
-    "build/index.md",
-    "build/sound-trigger.md",
-    "build/ops243-uart.md",
-    { "IWR6843 angle radar" = [
-      "iwr6843/index.md",
-      "iwr6843/wiring.md",
-      "iwr6843/flashing.md",
-      "iwr6843/mounting.md",
-      "iwr6843/verify.md",
-      "iwr6843/club-path.md",
-      "iwr6843/calibration.md",
-      "iwr6843/troubleshooting.md",
-      "iwr6843/low-confidence-recovery.md",
-    ] },
-    "build/inclinometer.md",
-    "build/battery.md",
-    "camera/README.md",
-    "build/enclosure.md",
-  ] },
-
-  { "Setup" = [
-    "setup/index.md",
-    "setup/raspberry-pi.md",
-    "setup/rolling-buffer.md",
-    "hardware-trigger.md",
-    "setup/auto-start.md",
-    "setup/splash-screen.md",
-    "electron-kiosk-shell.md",
-    "setup/diagnostic.md",
-  ] },
-
-  { "Using OpenFlight" = [
-    "using/index.md",
-    "using/running.md",
-    "using/display.md",
-    "using/swing-speed.md",
-    { "Simulator connectors" = [
-      "using/simulator/index.md",
-      "using/simulator/gspro.md",
-      "using/simulator/opengolfsim.md",
-      "using/simulator/partee.md",
-    ] },
-    "using/cloud-sync.md",
-    "using/battery.md",
-    "using/observability.md",
-    "ios-ble.md",
-  ] },
-
-  { "How it works" = [
-    "how-it-works/index.md",
-    "how-it-works/pipeline.md",
-    "how-it-works/rolling-buffer.md",
-    "how-it-works/launch-angle.md",
-    "how-it-works/ballistics.md",
-    "how-it-works/positioning.md",
-  ] },
-
-  { "Reference" = [
-    "reference/index.md",
-    "reference/cli.md",
-    "reference/configuration.md",
-    "reference/session-log.md",
-    "reference/constants.md",
-    "reference/cloud-uploader-spec.md",
-    "reference/datasheets.md",
-    "radar/README.md",
-    "reference/ops243-firmware-history.md",
-  ] },
-
-  { "Troubleshooting" = [
-    "troubleshooting/index.md",
-  ] },
-
-  { "Development" = [
-    "development/index.md",
-    "development/help-needed.md",
-    "development/firmware.md",
-    "development/spin-replay.md",
-    "development/camera-yolo.md",
-    "development/color-palette.md",
-  ] },
-
-  { "Legacy (K-LD7)" = [
+  # The pre-restart documentation, archived intact under one top-level
+  # section as of 2026-12-04. The K-LD7 pages that lived in docs/legacy
+  # before the restart are now nested one deeper, in legacy/kld7/.
+  { "Legacy" = [
     "legacy/index.md",
-    "legacy/troubleshooting.md",
-    "legacy/ball-detection-theory.md",
-    "legacy/launch-angle-explained.md",
-    "iwr6843_vs_kld7_comparison.md",
-  ] },
 
-  { "Archive" = [
-    "archive/index.md",
-    { "Design notes" = [
-      "archive/plans/2026-03-03-enhanced-launch-angle-design.md",
-      "archive/plans/2026-03-23-kld7-angle-radar-design.md",
-      "archive/plans/2026-03-28-kld7-integration-design.md",
-      "archive/plans/2026-04-05-kld7-radc-processing-design.md",
-      "archive/plans/2026-04-10-spin-detection-rework-design.md",
-      "archive/specs/2026-04-15-spin-angle-validation-design.md",
-      "archive/specs/2026-04-20-hardware-diagnostic-design.md",
-      "archive/specs/2026-06-09-kld7-prf-probing-design.md",
-      "archive/specs/2026-07-25-iwr6843-club-path-design.md",
-      "archive/specs/2026-08-09-optional-build-items-design.md",
+    { "Get started" = [
+      "legacy/get-started/index.md",
+      "legacy/get-started/overview.md",
+      "legacy/get-started/parts.md",
+      "legacy/get-started/power.md",
+      "legacy/get-started/build-order.md",
+      "legacy/get-started/quick-start.md",
     ] },
-    { "Implementation plans" = [
-      "archive/plans/2026-03-03-enhanced-launch-angle-plan.md",
-      "archive/plans/2026-03-28-kld7-integration-plan.md",
-      "archive/plans/2026-04-05-kld7-radc-processing-plan.md",
-      "archive/plans/2026-04-06-radc-launch-angle-fullstack.md",
-      "archive/plans/2026-04-10-spin-detection-rework-plan.md",
-      "archive/plans/kld7-club-extraction-TODO.md",
-      "archive/superpowers-plans/2026-04-15-spin-angle-validation.md",
-      "archive/superpowers-plans/2026-04-20-hardware-diagnostic.md",
-      "archive/superpowers-plans/2026-06-09-kld7-prf-probing.md",
-      "archive/superpowers-plans/2026-06-13-sim-connector-abstraction.md",
-      "archive/superpowers-plans/2026-08-09-documentation-audit.md",
-      "archive/plans/2026-08-23-zensical-docs-site-plan.md",
-    ] },
-    { "Pull request notes" = [
-      "archive/prs/2026-04-02-kld7-shot-correlation-pr.md",
-    ] },
-  ] },
 
-  { "Changelog" = "changelog.md" },
+    { "Build" = [
+      "legacy/build/index.md",
+      "legacy/build/sound-trigger.md",
+      "legacy/build/ops243-uart.md",
+      { "IWR6843 angle radar" = [
+        "legacy/iwr6843/index.md",
+        "legacy/iwr6843/wiring.md",
+        "legacy/iwr6843/flashing.md",
+        "legacy/iwr6843/mounting.md",
+        "legacy/iwr6843/verify.md",
+        "legacy/iwr6843/club-path.md",
+        "legacy/iwr6843/calibration.md",
+        "legacy/iwr6843/troubleshooting.md",
+        "legacy/iwr6843/low-confidence-recovery.md",
+      ] },
+      "legacy/build/inclinometer.md",
+      "legacy/build/battery.md",
+      "legacy/camera/README.md",
+      "legacy/build/enclosure.md",
+    ] },
+
+    { "Setup" = [
+      "legacy/setup/index.md",
+      "legacy/setup/raspberry-pi.md",
+      "legacy/setup/rolling-buffer.md",
+      "legacy/hardware-trigger.md",
+      "legacy/setup/auto-start.md",
+      "legacy/setup/splash-screen.md",
+      "legacy/electron-kiosk-shell.md",
+      "legacy/setup/diagnostic.md",
+    ] },
+
+    { "Using OpenFlight" = [
+      "legacy/using/index.md",
+      "legacy/using/running.md",
+      "legacy/using/display.md",
+      "legacy/using/swing-speed.md",
+      { "Simulator connectors" = [
+        "legacy/using/simulator/index.md",
+        "legacy/using/simulator/gspro.md",
+        "legacy/using/simulator/opengolfsim.md",
+        "legacy/using/simulator/partee.md",
+      ] },
+      "legacy/using/cloud-sync.md",
+      "legacy/using/battery.md",
+      "legacy/using/observability.md",
+      "legacy/ios-ble.md",
+    ] },
+
+    { "How it works" = [
+      "legacy/how-it-works/index.md",
+      "legacy/how-it-works/pipeline.md",
+      "legacy/how-it-works/rolling-buffer.md",
+      "legacy/how-it-works/launch-angle.md",
+      "legacy/how-it-works/ballistics.md",
+      "legacy/how-it-works/positioning.md",
+    ] },
+
+    { "Reference" = [
+      "legacy/reference/index.md",
+      "legacy/reference/cli.md",
+      "legacy/reference/configuration.md",
+      "legacy/reference/session-log.md",
+      "legacy/reference/constants.md",
+      "legacy/reference/cloud-uploader-spec.md",
+      "legacy/reference/datasheets.md",
+      "legacy/radar/README.md",
+      "legacy/reference/ops243-firmware-history.md",
+    ] },
+
+    { "Troubleshooting" = [
+      "legacy/troubleshooting/index.md",
+    ] },
+
+    { "Development" = [
+      "legacy/development/index.md",
+      "legacy/development/help-needed.md",
+      "legacy/development/firmware.md",
+      "legacy/development/spin-replay.md",
+      "legacy/development/camera-yolo.md",
+      "legacy/development/color-palette.md",
+    ] },
+
+    { "K-LD7" = [
+      "legacy/kld7/index.md",
+      "legacy/kld7/troubleshooting.md",
+      "legacy/kld7/ball-detection-theory.md",
+      "legacy/kld7/launch-angle-explained.md",
+      "legacy/iwr6843_vs_kld7_comparison.md",
+    ] },
+
+    { "Archive" = [
+      "legacy/archive/index.md",
+      { "Design notes" = [
+        "legacy/archive/plans/2026-03-03-enhanced-launch-angle-design.md",
+        "legacy/archive/plans/2026-03-23-kld7-angle-radar-design.md",
+        "legacy/archive/plans/2026-03-28-kld7-integration-design.md",
+        "legacy/archive/plans/2026-04-05-kld7-radc-processing-design.md",
+        "legacy/archive/plans/2026-04-10-spin-detection-rework-design.md",
+        "legacy/archive/specs/2026-04-15-spin-angle-validation-design.md",
+        "legacy/archive/specs/2026-04-20-hardware-diagnostic-design.md",
+        "legacy/archive/specs/2026-06-09-kld7-prf-probing-design.md",
+        "legacy/archive/specs/2026-07-25-iwr6843-club-path-design.md",
+        "legacy/archive/specs/2026-08-09-optional-build-items-design.md",
+      ] },
+      { "Implementation plans" = [
+        "legacy/archive/plans/2026-03-03-enhanced-launch-angle-plan.md",
+        "legacy/archive/plans/2026-03-28-kld7-integration-plan.md",
+        "legacy/archive/plans/2026-04-05-kld7-radc-processing-plan.md",
+        "legacy/archive/plans/2026-04-06-radc-launch-angle-fullstack.md",
+        "legacy/archive/plans/2026-04-10-spin-detection-rework-plan.md",
+        "legacy/archive/plans/kld7-club-extraction-TODO.md",
+        "legacy/archive/superpowers-plans/2026-04-15-spin-angle-validation.md",
+        "legacy/archive/superpowers-plans/2026-04-20-hardware-diagnostic.md",
+        "legacy/archive/superpowers-plans/2026-06-09-kld7-prf-probing.md",
+        "legacy/archive/superpowers-plans/2026-06-13-sim-connector-abstraction.md",
+        "legacy/archive/superpowers-plans/2026-08-09-documentation-audit.md",
+        "legacy/archive/plans/2026-08-23-zensical-docs-site-plan.md",
+      ] },
+      { "Pull request notes" = [
+        "legacy/archive/prs/2026-04-02-kld7-shot-correlation-pr.md",
+      ] },
+    ] },
+
+    { "Changelog" = "legacy/changelog.md" },
+  ] },
 ]
 
 extra_css = ["stylesheets/extra.css"]

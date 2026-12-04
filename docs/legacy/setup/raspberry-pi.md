@@ -118,7 +118,7 @@ Then open `http://localhost:8080` or use the touchscreen.
 For the current IWR6843 angle radar, use the measured startup command in the
 [IWR6843 Operator Guide](../iwr6843/verify.md#start-openflight). Existing K-LD7
 builds use `--kld7 --kld7-mount-tilt <measured-degrees>`; see
-[Legacy K-LD7 Setup](../legacy/index.md).
+[Legacy K-LD7 Setup](../kld7/index.md).
 
 ### 4. (Optional) Stream to a golf simulator
 
@@ -219,8 +219,8 @@ reboot. Run the device wizard, then follow the legacy guide:
 ```
 
 The wizard also installs the required FTDI low-latency rule. See
-[Legacy K-LD7 Setup](../legacy/index.md) for mounting and startup, and
-[K-LD7 Troubleshooting](../legacy/troubleshooting.md) for serial failures.
+[Legacy K-LD7 Setup](../kld7/index.md) for mounting and startup, and
+[K-LD7 Troubleshooting](../kld7/troubleshooting.md) for serial failures.
 
 ### Desktop Launcher And Startup Splash
 
@@ -285,7 +285,7 @@ sudo systemctl restart openflight
 ```
 
 Use the [IWR6843 startup steps](../iwr6843/verify.md#start-openflight) or
-[Legacy K-LD7 Setup](../legacy/index.md) for angle-radar startup commands.
+[Legacy K-LD7 Setup](../kld7/index.md) for angle-radar startup commands.
 
 ### Manual Start
 
@@ -340,7 +340,7 @@ uv run python scripts/hardware-test/test_kld7.py
 
 If the mapping is missing or points at the wrong radar, re-run the wizard:
 `./scripts/setup/setup_kld7_devices.sh`. Look for `[KLD7] Connected on
-/dev/ttyUSB...` in the server logs. See [K-LD7 Troubleshooting](../legacy/troubleshooting.md)
+/dev/ttyUSB...` in the server logs. See [K-LD7 Troubleshooting](../kld7/troubleshooting.md)
 for "Wrong length reply" and other connection issues.
 
 ### Kiosk Window Closes Seconds After Loading
