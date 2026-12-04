@@ -1,3 +1,7 @@
+---
+icon: lucide/shopping-cart
+---
+
 # OpenFlight Parts List
 
 Hardware components for building the OpenFlight golf launch monitor.

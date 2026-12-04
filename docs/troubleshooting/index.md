@@ -1,3 +1,7 @@
+---
+icon: lucide/wrench
+---
+
 # Troubleshooting
 
 Common problems after setup, and a reference for everything

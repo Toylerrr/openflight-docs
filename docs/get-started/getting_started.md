@@ -1,3 +1,7 @@
+---
+icon: lucide/rocket
+---
+
 # Getting Started
 
 OpenFlight is a DIY golf launch monitor: an OPS243-A Doppler radar for ball and

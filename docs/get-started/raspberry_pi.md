@@ -1,3 +1,7 @@
+---
+icon: lucide/cpu
+---
+
 # Raspberry Pi Initial Setup Guide
 
 Complete guide for the initial setup of OpenFlight on a Raspberry Pi 5 with the 7" touchscreen display. The day-to-day rundown — running the kiosk, streaming to a simulator — is covered separately.
