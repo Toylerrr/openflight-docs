@@ -21,6 +21,7 @@ nav = [
   { "Get started" = [
     "get-started/getting_started.md",
     "get-started/parts.md",
+    "get-started/enclosure_assembly.md",
     "get-started/raspberry_pi.md",
   ] },
 

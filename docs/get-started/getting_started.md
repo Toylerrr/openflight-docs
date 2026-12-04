@@ -22,14 +22,18 @@ The hardware has real prerequisites — doing these out of order means redoing
 work. Until the rebuilt guides exist, each step links to the archived guide.
 
 1. **Order parts** — the [parts list](parts.md) with purchase links.
-2. **Set up the Raspberry Pi** — install, configure, and auto-start, through
+2. **Assemble the enclosure** — print the cases from the
+   [enclosure repository](https://github.com/open-flight/openflight-enclosure),
+   fit the heat-set inserts, and mount the modules
+   ([enclosure assembly guide](enclosure_assembly.md)).
+3. **Set up the Raspberry Pi** — install, configure, and auto-start, through
    the one-time rolling-buffer flash-persist step. Confirm you can capture
    with the OPS243 alone before adding anything else
    ([Pi setup guide](raspberry_pi.md)).
-3. **Connect the OPS243-A to the Pi** on the GPIO UART — required before the
+4. **Connect the OPS243-A to the Pi** on the GPIO UART — required before the
    IWR6843, which needs the USB bus
    ([OPS243 UART guide](../legacy/build/ops243-uart.md)).
-4. **Add the IWR6843 angle radar** — wire, flash the firmware, mount, aim,
+5. **Add the IWR6843 angle radar** — wire, flash the firmware, mount, aim,
    and measure the geometry
    ([IWR6843 operator guide](../legacy/iwr6843/index.md)).
 
