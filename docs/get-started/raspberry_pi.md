@@ -35,6 +35,24 @@ Make sure you have all the hardware. See the **[Parts List](parts.md)** for what
 
 Use Raspberry Pi Imager to flash **Raspberry Pi OS (64-bit)** to your SD card.
 
+!!! tip "Enable SSH and VNC while the card is out of the case"
+
+    In Raspberry Pi Imager, open **Edit Settings** (gear icon) before writing the card:
+
+    - **Services → Enable SSH** — pick password authentication, or add your
+      public key if you have one.
+    - **Hostname** — set a memorable name (e.g. `openflight`), so you can reach
+      it later as `openflight.local` over ssh and VNC.
+
+    After the first boot, enable VNC with
+    `sudo raspi-config` → **Interface Options → VNC → Enable** (or from the
+    desktop: **Menu → Preferences → Raspberry Pi Configuration → Interfaces**).
+
+    With SSH you can run the setup commands below from your computer
+    (`ssh <username>@openflight.local`); with VNC you can see and use the
+    kiosk display remotely — useful for verifying the UI before the screen is
+    mounted in the case.
+
 <details markdown="1">
 <summary>Tip: no microSD card reader? Flash through the Pi itself</summary>
 
