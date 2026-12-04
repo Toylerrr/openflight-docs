@@ -5,8 +5,8 @@ club speed, a TI IWR6843 for launch angle and club path, and a Raspberry Pi that
 ties everything together and streams shots to your simulator. Every part is
 off the shelf and everything is open source.
 
-A minimal build — Pi, enclosure, OPS243-A, and screen —
-runs **about $520**, rising to **roughly $680** with the IWR6843 angle radar
+A minimal build — Pi (with its active cooler), enclosure, OPS243-A, and screen —
+runs **about $530**, rising to **roughly $690** with the IWR6843 angle radar
 for launch angle and club path. See the [parts list](parts.md) for the full
 bill of materials with vendor links.
 

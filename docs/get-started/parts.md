@@ -19,20 +19,20 @@ The assumption is that you already have these tools and supplies. If not, the fo
 | Item | Link | Approx. Price |
 |---|---|---:|
 | Soldering Iron | Your choice | — |
-| Long Hex Keys | [Harbor Freight](https://www.harborfreight.com/sae-and-metric-t-handle-ball-end-hex-key-set-18-piece-63167.html) | $20 |
+| Long Hex Keys (90 mm or longer)[^3] | [Harbor Freight](https://www.harborfreight.com/sae-and-metric-t-handle-ball-end-hex-key-set-18-piece-63167.html) | $20 |
 | Resistor Kit | [Amazon](https://a.co/d/0hUAJ7W2) | $10 |
 | **Choose only one set** | — | — |
 | JST-XH and Dupont Crimping Kit with Wires\* | [Amazon](https://a.co/d/03rr8do3) | $30 |
 | **OR** | — | — |
-| Dupont-Terminated Wires | [Amazon](https://a.co/d/0bHWM9HL) | $7 |
+| Female-to-Female Dupont-Terminated Wires | [Amazon](https://a.co/d/0bHWM9HL) | $7 |
 | JST-XH-Terminated Wires | [Amazon](https://a.co/d/090Ktn7A) | $15 |
 
 ## Enclosure
 
 | Item | Link | Approx. Price |
 |---|---|---:|
-| Screws | [Amazon](https://a.co/d/04J6FB9L) | $10 |
-| Heat-Set Inserts | [Amazon](https://a.co/d/0iKCORNK) | $9 |
+| Screws (M3, M2.5, and M2) | [Amazon](https://a.co/d/04J6FB9L) | $10 |
+| Heat-Set Inserts (M3, M2.5, and M2) | [Amazon](https://a.co/d/0iKCORNK) | $9 |
 | Panel-Mount Ethernet Extension Cable | [Adafruit](https://www.adafruit.com/product/909) | $5 |
 | PLA+, ASA, or PETG Filament | Your choice | $30 |
 
@@ -45,6 +45,7 @@ Download and print the files from the [OpenFlight Enclosure repository](https://
 | Part | Description | Link | Approx. Price |
 | ---- | ----------- | ---- | ------ |
 | **Raspberry Pi 5 4GB** | Main computer that runs OpenFlight | [Adafruit](https://www.adafruit.com/product/5812) | $130 |
+| **Raspberry Pi Active Cooler** | Clip-on heatsink + fan for the Pi 5 (SC1148). Recommended: the kiosk runs the UI, radar capture, and FFT processing continuously, and a passively cooled Pi 5 throttles under sustained load | [Mouser](https://www.mouser.com/ProductDetail/Raspberry-Pi/SC1148?qs=HoCaDK9Nz5fqo0izK2taew%3D%3D) | $8 |
 | **MicroSD Card** | Stores the operating system and OpenFlight software | [Amazon](https://a.co/d/09wPLlDT) | $35 |
 | **3D-Printed Enclosure** | Houses and protects the electronics | [OpenFlight Enclosure](https://github.com/open-flight/openflight-enclosure) | $60 |
 | **OPS243-A-CW-RP Doppler Radar** [^1] | Measures golf ball speed using Doppler radar | [OmniPreSense](https://omnipresense.com/product/ops243-doppler-radar-sensor/) | $249 |
@@ -53,8 +54,8 @@ Download and print the files from the [OpenFlight Enclosure repository](https://
 | **Choose only one screen** | | | |
 | Hosyond 7" Touchscreen Display | Touchscreen interface for OpenFlight | [Amazon](https://www.amazon.com/dp/B0D3QB7X4Z) | $46 |
 | **OR** | | | |
-| Raspberry Pi 5" Touch Display 2 | Alternative touchscreen interface | [Pishop](https://www.pishop.us/product/raspberry-pi-5-touch-display-2-portrait/?src=raspberrypi) | $55 |
-| Touch Display 2 Cable | Connects the Raspberry Pi to the official Touch Display 2 | [Canakit](https://www.canakit.com/raspberry-pi-5-display-cable.html?cid=USD&src=raspberrypi) | $1 |
+| Raspberry Pi Touch Display 2 (7") | Official Raspberry Pi touchscreen interface | [Raspberry Pi](https://www.raspberrypi.com/products/touch-display-2/) | $60 |
+| 200mm Touch Display 2 Cable | Connects the Raspberry Pi to the official Touch Display 2 (shielded cable for the Pi 5's 22-way FPC DSI connector) | [Raspberry Pi](https://www.raspberrypi.com/products/display-cable/) | ~$5 |
 
 ## Optional Components
 
@@ -103,3 +104,5 @@ tilt when the rig is placed on uneven ground.
 [^1]: OPS243-A-CW-WB (WiFi version): The standard OPS243-A-CW-RP (USB only) is strongly recommended. The WiFi module on the OPS243-A-CW-WB drives the internal UART receive line, preventing direct connection to the Raspberry Pi GPIO UART.
 
 [^2]: The TI board needs custom firmware — it does not work out of the box. The stock TI demo does not expose the raw radar cube OpenFlight needs. A validated prebuilt image ships in `firmware/releases/`, so you do not need the TI toolchain to flash it.
+
+[^3]: The keys must match the screws you get — the enclosure hardware is M3, M2.5, and M2, so check the drive size against the screw kit before ordering (a T-handle ball-end set covers awkward angles in the assembled case).
