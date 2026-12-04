@@ -1,5 +1,5 @@
 <p align="center">
-<img src="docs/assets/images/openflight-mark.svg" width="96" alt="OpenFlight logo">
+<img src="docs/assets/images/openflight-logo.svg" width="240" alt="OpenFlight logo">
   <br>
   <strong>Documentation</strong> for OpenFlight — the open-source DIY golf launch monitor
 </p>
