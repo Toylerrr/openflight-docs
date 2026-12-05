@@ -198,7 +198,10 @@ extra_javascript = [
 # variant = "classic"
 # custom_dir = "overrides"
 favicon = "assets/images/openflight-mark.svg"
-logo = "assets/images/openflight-mark.svg"
+# Header brand icon: the ball-and-arc artwork from the openflight logo,
+# with the wordmark cropped out (openflight-logo-icon.svg is the icon
+# group of ui/public/openflightlogo.svg re-wrapped as a standalone SVG).
+logo = "assets/images/openflight-logo-icon.svg"
 language = "en"
 features = [
   "announce.dismiss",
