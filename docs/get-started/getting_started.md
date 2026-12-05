@@ -34,10 +34,14 @@ work. Until the rebuilt guides exist, each step links to the archived guide.
    the one-time rolling-buffer flash-persist step. Confirm you can capture
    with the OPS243 alone before adding anything else
    ([Pi setup guide](raspberry_pi.md)).
-4. **Connect the OPS243-A to the Pi** on the GPIO UART — required before the
+4. **Bench-test everything** — hook up the OPS243, IWR6843, screen, and
+   camera bare on the bench; persist the OPS rolling buffer, flash the
+   IWR6843, and verify the full shot pipeline before anything goes in the
+   case ([bench testing guide](bench_testing.md)).
+5. **Connect the OPS243-A to the Pi** on the GPIO UART — required before the
    IWR6843, which needs the USB bus
    ([OPS243 UART guide](../legacy/build/ops243-uart.md)).
-5. **Add the IWR6843 angle radar** — wire, flash the firmware, mount, aim,
+6. **Add the IWR6843 angle radar** — wire, flash the firmware, mount, aim,
    and measure the geometry
    ([IWR6843 operator guide](../legacy/iwr6843/index.md)).
 

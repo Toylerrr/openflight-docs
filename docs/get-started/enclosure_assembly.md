@@ -125,20 +125,6 @@ Do this on the bench — not inside the closed case.
 | OV9281 camera and (optionally) the sound detector | Camera front — camera screws in on its M2 inserts, sound board sits in the pocket and the printed retainer screws over it |
 | Display | Screen bezel — 1024×600 panels use their four extra M3 inserts |
 
-## 5. Cables to the Pi — before the fronts go on
-
-With the board stack in the shell and the fronts still off, mate **every**
-cable that must reach the Pi:
-
-- Power — UPS, or the Pi adapter's feed
-- Rear I/O — DC jack wiring, Ethernet coupler, and the rear power button (a **momentary** 12 mm push button; the power boards read how long it's held)
-- Display — DSI cable to the Pi
-- Camera — CSI ribbon to the Pi
-- Radars — OPS (UART or USB as your build dictates) and IWR
-- Sound detector, if fitted
-
-You will not have room to mate these once the fronts are on.
-
 !!! note "Camera ribbon cable — take care"
 
     On the current camera front the camera sits in line with the IWR, so the
@@ -147,7 +133,7 @@ You will not have room to mate these once the fronts are on.
     when fitting the camera front. A damaged ribbon usually shows up as the
     camera not being detected: reseat both ends first, then replace the cable.
 
-## 6. Close the case
+## 5. Close the case
 
 Use the **10 case screws (M3×8, M3×10, or M3×12 — start with M3×10)** and a
 **2.5 mm ball-end hex key with at least 90 mm of reach**; the heads sit deep
@@ -160,18 +146,17 @@ Close in this order:
 2. **Camera front** (sits over the radar front)
 3. **Screen bezel** last
 
-## 7. Feet
+## 6. Feet
 
 Fit feet last. Adjustable feet screw into the shell's four floor M3 inserts
 and take the load — set them so the unit sits level and doesn't rock.
 
 ## Final checks
 
-- All Pi cables seated and routed before the fronts were closed
 - Fronts went on radar → camera → screen; case screws aren't pinching anything
 - Display sits square in the bezel
 - Camera and radar windows unobstructed
-- Camera ribbon uncreased and the camera detected after closing
+- Camera ribbon not creased or pinched
 - Power connector doesn't stress the UPS board
 - Unit sits level; adjustable feet (if used) carry the weight, not the shell corners
 - IWR6843 flashed — the no-fill front allows flashing after mounting; see the

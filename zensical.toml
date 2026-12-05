@@ -23,6 +23,7 @@ nav = [
     "get-started/parts.md",
     "get-started/enclosure_assembly.md",
     "get-started/raspberry_pi.md",
+    "get-started/bench_testing.md",
   ] },
 
   { "Troubleshooting" = [
