@@ -2,6 +2,10 @@
 icon: lucide/radar
 ---
 
+<p align="center">
+<img src="assets/images/openflight-logo.svg" alt="OpenFlight logo" style="width:100%">
+</p>
+
 # OpenFlight
 
 ![OpenFlight v3 launch monitor](assets/Mathijs_OFlightV3.jpg)
