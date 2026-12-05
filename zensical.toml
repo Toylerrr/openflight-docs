@@ -26,10 +26,6 @@ nav = [
     "get-started/bench_testing.md",
   ] },
 
-  { "Troubleshooting" = [
-    "troubleshooting/index.md",
-  ] },
-
   { "Hardware" = [
     "hardware/index.md",
     "hardware/raspberry-pi.md",
@@ -40,6 +36,10 @@ nav = [
     "hardware/ups.md",
     "hardware/inclinometer.md",
     "hardware/enclosure.md",
+  ] },
+
+  { "Troubleshooting" = [
+    "troubleshooting/index.md",
   ] },
 
   # The pre-restart documentation, archived intact under one top-level
